@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ammar Mohamed Sobhy | Developer, Moro Chat & Moro Games</title>
+    <!-- خطوط Google: Cairo للعربي و Poppins للإنجليزي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #070b14;
+            --bg-card: #0f172a;
+            --bg-card-hover: #131d36;
+            --accent-cyan: #38bdf8;
+            --accent-gold: #f5b041;
+            --accent-emerald: #10b981;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --whatsapp: #25D366;
+            --border-glass: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.75;
+            overflow-x: hidden;
+        }
+
+        /* ========== Navbar ========== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(7, 11, 20, 0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-glass);
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 1.35rem;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.94rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .btn-nav {
+            background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
+            color: #070b14 !important;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 800;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+        /* ========== Hero Section ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 25px 70px;
+            background: radial-gradient(circle at 15% 25%, rgba(56, 189, 248, 0.14), transparent 42%),
+                        radial-gradient(circle at 85% 75%, rgba(245, 176, 65, 0.11), transparent 42%);
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--accent-cyan);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .location-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(245, 176, 65, 0.12);
+            border: 1px solid rgba(245, 176, 65, 0.35);
+            color: var(--accent-gold);
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            margin-right: 8px;
+            margin-bottom: 16px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .location-pill:hover {
+            background: rgba(245, 176, 65, 0.24);
+            transform: translateY(-2px);
+        }
+
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent-cyan);
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: 6px;
+            transition: 0.3s;
+        }
+
+        .map-link:hover {
+            color: var(--accent-gold);
+            text-decoration: underline;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 .name-highlight {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero-role {
+            font-size: 1.18rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.04rem;
+            max-width: 620px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 26px;
+            border-radius: 35px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-size: 0.96rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
+            color: #070b14;
+            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-light);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        /* ========== إطار الصورة الشخصية مع إمكانية الرفع ========== */
+        .profile-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .avatar-frame {
+            position: relative;
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.25);
+            margin-bottom: 18px;
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--bg-card);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .avatar-placeholder {
+            color: var(--text-muted);
+            font-size: 4.5rem;
+        }
+
+        .upload-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px dashed var(--accent-cyan);
+            color: var(--accent-cyan);
+            padding: 9px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .upload-label:hover {
+            background: rgba(56, 189, 248, 0.18);
+        }
+
+        #photoUpload {
+            display: none;
+        }
+
+        /* ========== الأقسام العامة ========== */
+        section {
+            padding: 80px 25px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 50px;
+        }
+
+        .section-title span {
+            color: var(--accent-cyan);
+            font-weight: 800;
+            font-size: 0.92rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .section-title h2 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        /* ========== قسم من أنا ومعلوماتي ========== */
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .about-bio {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 32px;
+        }
+
+        .about-bio h3 {
+            font-size: 1.45rem;
+            color: var(--accent-gold);
+            margin-bottom: 14px;
+        }
+
+        .about-bio p {
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            font-size: 0.98rem;
+        }
+
+        .info-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .info-box strong {
+            display: block;
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+            margin-bottom: 3px;
+        }
+
+        .info-box span {
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 18px;
+            padding: 24px 18px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            transform: translateY(-4px);
+        }
+
+        .stat-card i {
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+        }
+
+        .stat-card strong {
+            font-size: 1.6rem;
+            color: var(--accent-cyan);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .stat-card span {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        /* ========== الخدمات والمشاريع ========== */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 18px;
+            padding: 30px 25px;
+            transition: all 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            background: var(--bg-card-hover);
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .card-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            margin-bottom: 18px;
+        }
+
+        .card-badge {
+            display: inline-block;
+            width: fit-content;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            background: rgba(245, 176, 65, 0.14);
+            color: var(--accent-gold);
+            border: 1px solid rgba(245, 176, 65, 0.3);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            flex-grow: 1;
+        }
+
+        /* ========== شريط المهارات التقنية ========== */
+        .skills-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 32px;
+        }
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--text-light);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.92rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .skill-tag i {
+            color: var(--accent-gold);
+        }
+
+        .skill-tag:hover {
+            background: rgba(56, 189, 248, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* ========== تواصل معي ========== */
+        .contact-card {
+            background: linear-gradient(135deg, #0f172a, #162238);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 24px;
+            padding: 45px 32px;
+            text-align: center;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .contact-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 12px;
+        }
+
+        .contact-card p {
+            color: var(--text-muted);
+            margin-bottom: 26px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+        }
+
+        /* ========== زر واتساب العائم ========== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: var(--whatsapp);
+            color: #ffffff;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+            z-index: 1500;
+            animation: pulse-wa 2s infinite;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse-wa {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+            70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* ========== Footer ========== */
+        footer {
+            border-top: 1px solid var(--border-glass);
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: var(--accent-cyan);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 900px) {
+            .hero-container,
+            .about-wrapper {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero p {
+                margin: 0 auto 28px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .info-list {
+                text-align: right;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 66px;
+                right: 0;
+                width: 100%;
+                background: var(--bg-card);
+                flex-direction: column;
+                padding: 25px;
+                display: none;
+                border-bottom: 1px solid var(--border-glass);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .info-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">Ammar<span>.Dev</span></a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">من أنا</a></li>
+                <li><a href="#projects">أعمالي</a></li>
+                <li><a href="#services">خدماتي</a></li>
+                <li><a href="#skills">مهاراتي</a></li>
+                <li><a href="#contact" class="btn-nav">تواصل معي</a></li>
+            </ul>
+
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- الواجهة الرئيسية -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div>
+                <div>
+                    <span class="badge">
+                        <i class="fa-solid fa-code"></i>
+                        مبرمج ومطور مواقع وتطبيقات
+                    </span>
+                    <a href="https://www.google.com/maps/search/?api=1&query=كفر+سرنجا+ميت+غمر+الدقهلية" target="_blank" class="location-pill" title="اضغط لعرض الموقع على خرائط جوجل">
+                        <i class="fa-solid fa-location-dot"></i>
+                        كفر سرنجة – ميت غمر (افتح الخريطة)
+                    </a>
+                </div>
+
+                <h1>
+                    أهلاً، أنا<br>
+                    <span class="name-highlight">Ammar Mohamed Sobhy</span>
+                </h1>
+                <div class="hero-role">كاتب أكواد برمجة | مصمم مواقع | مطور تطبيقات وألعاب</div>
+                <p>
+                    أعمل على كتابة أكواد البرمجة وبناء المواقع والتطبيقات التفاعلية من الصفر، وصنعت مشاريع وتطبيقات مميزة مثل <strong>مورو تشات (Moro Chat)</strong> للدردشة وتطبيق الألعاب <strong>مورو جيمز (Moro Games)</strong>، وأقيم في <strong>كفر سرنجة – ميت غمر</strong>.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fa-solid fa-rocket"></i> شاهد أعمالي (مورو تشات وجيمز)
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        <i class="fa-brands fa-whatsapp"></i> تواصل معي مباشرة
+                    </a>
+                </div>
+            </div>
+
+            <!-- الصورة الشخصية القابلة للتغيير -->
+            <div class="profile-card">
+                <div class="avatar-frame">
+                    <div class="avatar-inner">
+                        <i class="fa-solid fa-user-astronaut avatar-placeholder" id="avatarPlaceholder"></i>
+                        <img id="profileImage" src="" alt="Ammar Mohamed Sobhy">
+                    </div>
+                </div>
+                <label for="photoUpload" class="upload-label">
+                    <i class="fa-solid fa-camera"></i> أضف أو غيّر صورتك الشخصية
+                </label>
+                <input type="file" id="photoUpload" accept="image/*">
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم من أنا ومعلوماتي -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <span>تعرف عليّ عن قرب</span>
+                <h2>من أنا؟</h2>
+                <p>شغوف بالبرمجة وصناعة الأفكار الرقمية وتطوير المواقع والتطبيقات والألعاب.</p>
+            </div>
+
+            <div class="about-wrapper">
+                <div class="about-bio">
+                    <h3>مبرمج ومبتكر مشاريع رقمية</h3>
+                    <p>
+                        أنا <strong>عمار محمد صبحي (Ammar Mohamed Sobhy)</strong>، أكتب أكواد البرمجة وأصمم مواقع ويب عصرية وتطبيقات عملية، وأحب تحويل الأفكار الإبداعية إلى مشاريع حقيقية قابلة للتجربة والاستخدام.
+                    </p>
+                    <p>
+                        قدمت عدداً من التجارب والمشاريع البرمجية مثل تطبيق الدردشة <strong>مورو تشات</strong> وتطبيق الألعاب والمشاريع التفاعلية <strong>مورو جيمز</strong>، وأحرص دائماً على تطوير مهاراتي وتقديم تصميم أنيق وأداء سريع.
+                    </p>
+
+                    <div class="info-list">
+                        <div class="info-box">
+                            <strong>الاسم الكامل</strong>
+                            <span>Ammar Mohamed Sobhy</span>
+                        </div>
+                        <div class="info-box">
+                            <strong>الموقع / العنوان</strong>
+                            <span>كفر سرنجة – ميت غمر</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=كفر+سرنجا+ميت+غمر+الدقهلية" target="_blank" class="map-link">
+                                <i class="fa-solid fa-map-location-dot"></i> عرض الموقع بالضبط على الخريطة
+                            </a>
+                        </div>
+                        <div class="info-box">
+                            <strong>التخصص الرئيسي</strong>
+                            <span>البرمجة وتطوير المواقع والتطبيقات</span>
+                        </div>
+                        <div class="info-box">
+                            <strong>التواصل المباشر</strong>
+                            <span>واتساب: 01203778621</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fa-solid fa-comments"></i>
+                        <strong>Moro Chat</strong>
+                        <span>تطبيق دردشة وتواصل</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <strong>Moro Games</strong>
+                        <span>تطبيق وألعاب تفاعلية</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-code"></i>
+                        <strong>HTML / JS</strong>
+                        <span>كتابة أكواد وبناء مواقع</span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=كفر+سرنجا+ميت+غمر+الدقهلية" target="_blank" class="stat-card" title="افتح خرائط جوجل">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <strong>ميت غمر</strong>
+                        <span>كفر سرنجة (افتح الخريطة)</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم أبرز المشاريع والتطبيقات -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-title">
+                <span>إنجازاتي وتطبيقاتي</span>
+                <h2>أبرز المشاريع التي عملت عليها</h2>
+                <p>نماذج من التطبيقات والمشاريع البرمجية التي صممتها وطورتها.</p>
+            </div>
+
+            <div class="grid-cards">
+                <div class="card">
+                    <span class="card-badge">تطبيق دردشة</span>
+                    <div class="card-icon"><i class="fa-solid fa-comment-dots"></i></div>
+                    <h3>مورو تشات (Moro Chat)</h3>
+                    <p>تطبيق وتجربة دردشة وتواصل مصممة بواجهة عصرية وسهلة الاستخدام لتبادل الرسائل والتفاعل بسلاسة.</p>
+                </div>
+
+                <div class="card">
+                    <span class="card-badge">تطبيق وألعاب</span>
+                    <div class="card-icon"><i class="fa-solid fa-gamepad"></i></div>
+                    <h3>مورو جيمز (Moro Games)</h3>
+                    <p>علامة ومشروع لألعاب وتطبيقات تفاعلية ممتعة مع مستويات وتحديات وأفكار مبتكرة للعب والتسلية.</p>
+                </div>
+
+                <div class="card">
+                    <span class="card-badge">تصميم ويب</span>
+                    <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3>مواقع وصفحات ويب HTML</h3>
+                    <p>تصميم وبرمجة صفحات تعريفية، بورتفوليو، ومواقع تفاعلية بأكواد نظيفة وتنسيقات متجاوبة مع كل الشاشات.</p>
+                </div>
+
+                <div class="card">
+                    <span class="card-badge">تطبيقات عملية</span>
+                    <div class="card-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <h3>تطبيقات وأفكار برمجية متنوعة</h3>
+                    <p>بناء تطبيقات وأدوات صغيرة لحل المشكلات اليومية وتجربة واجهات وأنظمة برمجية جديدة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <span>ماذا أقدم؟</span>
+                <h2>خدماتي في البرمجة والتصميم</h2>
+                <p>أساعدك في تحويل فكرتك إلى موقع أو تطبيق أو تجربة تفاعلية متكاملة.</p>
+            </div>
+
+            <div class="grid-cards">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-file-code"></i></div>
+                    <h3>كتابة أكواد البرمجة</h3>
+                    <p>كتابة وتنظيم أكواد HTML و CSS و JavaScript و Python وبناء هياكل برمجية واضحة وسهلة التطوير.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-globe"></i></div>
+                    <h3>تصميم وبرمجة المواقع</h3>
+                    <p>إنشاء مواقع عصرية، سريعة، وجذابة بصرياً تناسب الأفراد والمدارس والمشاريع المختلفة.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <h3>تطوير التطبيقات والألعاب</h3>
+                    <p>تصميم واجهات التطبيقات وبناء ألعاب وتجارب تفاعلية ممتعة وسريعة الاستجابة.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-sliders"></i></div>
+                    <h3>تعديل وتحسين المشاريع</h3>
+                    <p>إضافة مميزات جديدة، تحسين الشكل والتنسيق، وتطوير المشاريع الحالية لتظهر بأفضل صورة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المهارات -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-title">
+                <span>أدواتي وتقنياتي</span>
+                <h2>المهارات البرمجية</h2>
+                <p>اللغات والأدوات التي أعتمد عليها في تصميم وبناء المشاريع.</p>
+            </div>
+
+            <div class="skills-box">
+                <div class="skills-tags">
+                    <span class="skill-tag"><i class="fa-brands fa-html5"></i> HTML5</span>
+                    <span class="skill-tag"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                    <span class="skill-tag"><i class="fa-brands fa-js"></i> JavaScript</span>
+                    <span class="skill-tag"><i class="fa-brands fa-python"></i> Python</span>
+                    <span class="skill-tag"><i class="fa-solid fa-comments"></i> Moro Chat</span>
+                    <span class="skill-tag"><i class="fa-solid fa-gamepad"></i> Moro Games</span>
+                    <span class="skill-tag"><i class="fa-solid fa-mobile-screen"></i> App Development</span>
+                    <span class="skill-tag"><i class="fa-solid fa-palette"></i> UI / Web Design</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-card">
+                <h3>تواصل معي مباشرة</h3>
+                <p>
+                    أنا <strong>Ammar Mohamed Sobhy</strong> من <strong>كفر سرنجة – ميت غمر</strong>. إذا كان لديك استفسار أو فكرة موقع أو تطبيق أو لعبة، راسلني مباشرة عبر الواتساب على الرقم <strong>01203778621</strong>.
+                </p>
+                <div class="contact-buttons">
+                    <a href="https://wa.me/201203778621?text=مرحباً%20عمار،%20شفت%20موقعك%20وحابب%20أتواصل%20معاك%20بخصوص%20البرمجة%20والتطبيقات"
+                       target="_blank"
+                       class="btn btn-primary"
+                       style="background: #25D366; color: #fff; box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);">
+                        <i class="fa-brands fa-whatsapp"></i> تواصل عبر واتساب (01203778621)
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=كفر+سرنجا+ميت+غمر+الدقهلية"
+                       target="_blank"
+                       class="btn btn-outline">
+                        <i class="fa-solid fa-map-location-dot"></i> موقعي على خرائط جوجل
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- زر واتساب العائم على رقم 01203778621 -->
+    <a href="https://wa.me/201203778621?text=مرحباً%20عمار،%20أود%20التواصل%20معك%20عبر%20الواتساب"
+       class="whatsapp-float"
+       target="_blank"
+       title="تواصل معي على واتساب (01203778621)">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- التذييل -->
+    <footer>
+        <p>
+            <a href="https://www.google.com/maps/search/?api=1&query=كفر+سرنجا+ميت+غمر+الدقهلية" target="_blank" style="color: var(--accent-gold); text-decoration: none;">
+                <i class="fa-solid fa-location-dot"></i> كفر سرنجة – ميت غمر
+            </a>
+            | جميع الحقوق محفوظة © 2026 | تصميم وبرمجة <strong>Ammar Mohamed Sobhy</strong>
+        </p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // القائمة في الموبايل
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('active'));
+        });
+
+        // رفع ومعاينة الصورة الشخصية وحفظها في المتصفح
+        const photoUpload = document.getElementById('photoUpload');
+        const profileImage = document.getElementById('profileImage');
+        const avatarPlaceholder = document.getElementById('avatarPlaceholder');
+
+        const savedPhoto = localStorage.getItem('ammar_profile_photo');
+        if (savedPhoto) {
+            profileImage.src = savedPhoto;
+            profileImage.style.display = 'block';
+            avatarPlaceholder.style.display = 'none';
+        }
+
+        photoUpload.addEventListener('change', function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    profileImage.src = e.target.result;
+                    profileImage.style.display = 'block';
+                    avatarPlaceholder.style.display = 'none';
+                    try {
+                        localStorage.setItem('ammar_profile_photo', e.target.result);
+                    } catch (err) {
+                        console.log('الصورة كبيرة جداً للحفظ المحلي، لكن تم عرضها بنجاح.');
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
+
